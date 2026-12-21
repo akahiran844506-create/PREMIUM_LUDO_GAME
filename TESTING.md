@@ -8,4 +8,4 @@ Run the rule tests and Android lint with:
 
 The unit suite covers die range, entry, legal and illegal movement, captures, safe cells, exact finish, win detection, extra turns, the three-sixes rule, state recovery, and deterministic AI choice. The workflow runs these checks and builds a debug APK.
 
-The current workspace did not include a JDK or Android SDK when this project was created, so local test/lint/build results are not yet verified. There are no automated online synchronization tests because no backend is configured.
+This ARM64 Termux workspace does not provide the supported Ubuntu Android SDK toolchain, so a local Gradle result is not used as a release check. The GitHub Actions workflow provisions JDK 17 and Android SDK 35 and is the authoritative test/lint/debug-APK check. No successful Actions run is being claimed until the pushed workflow completes. There are no automated online synchronization tests because no backend is configured.

@@ -77,4 +77,21 @@ class LudoEngineTest {
         assertTrue(first in LudoEngine.legalMoves(s))
         assertEquals(first, LudoAi.chooseMove(s, Difficulty.EASY, Random(44)))
     }
+    @Test fun mediumAiPrioritizesAValidCapture() {
+        val s = twoPlayers().copy(tokens = listOf(listOf(Token(0), Token(20), Token(), Token()),
+            listOf(Token(41), Token(), Token(), Token())), dice = 2)
+        assertEquals(0, LudoAi.chooseMove(s, Difficulty.MEDIUM, Random(3)))
+    }
+    @Test fun hardAiPrefersSafeLandingOverThreatenedLanding() {
+        // Red can reach safe cell 8 or cell 7; green at cell 6 can capture cell 7 next roll.
+        val s = twoPlayers().copy(tokens = listOf(listOf(Token(6), Token(5), Token(), Token()),
+            listOf(Token(45), Token(), Token(), Token())), dice = 2)
+        assertEquals(0, LudoAi.chooseMove(s, Difficulty.HARD, Random(3)))
+    }
+    @Test fun rollWithNoMoveAdvancesTurn() {
+        val next = LudoEngine.rollWithValue(twoPlayers(), 2)
+        assertEquals(1, next.currentPlayer)
+        assertNull(next.dice)
+        assertTrue(LudoEngine.legalMoves(next).isEmpty())
+    }
 }
