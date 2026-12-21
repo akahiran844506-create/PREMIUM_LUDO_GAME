@@ -26,7 +26,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     val state: StateFlow<UiState> = _state.asStateFlow()
     private var aiJob = false
     private val tone = runCatching { ToneGenerator(AudioManager.STREAM_MUSIC, 45) }.getOrNull()
-    private val vibrator = application.getSystemService(Application.VIBRATOR_SERVICE) as? Vibrator
+    private val vibrator = application.getSystemService(Vibrator::class.java)
     init {
         viewModelScope.launch {
             launch { store.settings.collect { _state.value = _state.value.copy(settings = it) } }

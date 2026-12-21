@@ -61,7 +61,8 @@ class LudoEngineTest {
         assertNull(next.dice)
         assertEquals(0, next.consecutiveSixes)
         assertThrows(IllegalArgumentException::class.java) { LudoEngine.rollWithValue(s, 0) }
-        assertThrows(IllegalArgumentException::class.java) { LudoEngine.rollWithValue(LudoEngine.rollWithValue(twoPlayers(), 2), 4) }
+        val pendingRoll = LudoEngine.rollWithValue(twoPlayers().copy(tokens = listOf(listOf(Token(0), Token(), Token(), Token()), List(4) { Token() })), 2)
+        assertThrows(IllegalArgumentException::class.java) { LudoEngine.rollWithValue(pendingRoll, 4) }
     }
     @Test fun stateSurvivesEncodeDecode() {
         val original = twoPlayers().copy(tokens = listOf(listOf(Token(12), Token(), Token(), Token()), List(4) { Token() }), dice = 3, turn = 9)
