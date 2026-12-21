@@ -8,4 +8,4 @@ Run the rule tests and Android lint with:
 
 The unit suite covers die range, entry, legal and illegal movement, captures, safe cells, exact finish, win detection, extra turns, the three-sixes rule, state recovery, and deterministic AI choice. The workflow runs these checks and builds a debug APK.
 
-This ARM64 Termux workspace does not provide the supported Ubuntu Android SDK toolchain, so a local Gradle result is not used as a release check. The GitHub Actions workflow provisions JDK 17 and Android SDK 35 and is the authoritative test/lint/debug-APK check. No successful Actions run is being claimed until the pushed workflow completes. There are no automated online synchronization tests because no backend is configured.
+The GitHub Actions workflow provisions JDK 17 and Android SDK 35. Successful run [50838922511](https://github.com/akahiran844506-create/PREMIUM_LUDO_GAME/actions/runs/50838922511) completed `testDebugUnitTest` (14 tests, 0 failures), `lintDebug` (0 errors), and `assembleDebug`. The debug APK was uploaded and downloaded for signature verification. There are no automated online synchronization tests because no backend is configured.

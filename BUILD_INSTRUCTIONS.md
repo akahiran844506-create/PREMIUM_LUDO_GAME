@@ -19,7 +19,7 @@ The debug APK is at `app/build/outputs/apk/debug/app-debug.apk`. Copy it to an A
 
 ## GitHub Actions APK
 
-On a successful workflow run, open **Actions → Android CI → the run → Artifacts** and download `premium-ludo-debug-apk`. The artifact contains the debug APK and Gradle reports. Install the APK on an Android phone as above. On a failed run, the workflow still uploads available reports and test logs.
+Open the [PREMIUM LUDO GAME Actions page](https://github.com/akahiran844506-create/PREMIUM_LUDO_GAME/actions), choose the `feature/premium-ludo-android` run, and open **Artifacts** at the bottom of the successful run. Download `premium-ludo-debug-apk`; it contains the APK plus Gradle reports. Install the APK on an Android phone as above. On a failed run, the workflow still uploads available reports and test logs.
 
 ## Signed release
 

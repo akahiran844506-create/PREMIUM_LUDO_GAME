@@ -11,7 +11,7 @@ Native Android Ludo in Kotlin and Jetpack Compose. The current implementation is
 - Dark/light appearance choice, sound tone and vibration controls, English/Hindi language preference controls.
 - Unit tests for the core rules and an Android CI workflow.
 
-This repository does **not** yet contain online multiplayer, account auth, Room match history, complete Hindi translations, custom avatars, or a signed APK. Online UI is intentionally absent until a server-authoritative service is deployed and configured.
+This repository does **not** yet contain online multiplayer, account auth, Room match history, complete Hindi translations, custom avatars, or a signed release APK. Online UI is intentionally absent until a server-authoritative service is deployed and configured.
 
 ## Architecture
 
@@ -20,6 +20,8 @@ This repository does **not** yet contain online multiplayer, account auth, Room 
 ## Build and install
 
 See [BUILD_INSTRUCTIONS.md](BUILD_INSTRUCTIONS.md). Android Studio with JDK 17 and Android SDK 35 is required. The GitHub Actions workflow publishes the debug APK as a workflow artifact after successful checks.
+
+The [GitHub Actions page](https://github.com/akahiran844506-create/PREMIUM_LUDO_GAME/actions) shows builds for the feature branch.
 
 ## Online service
 
