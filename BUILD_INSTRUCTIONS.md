@@ -19,7 +19,7 @@ The debug APK is at `app/build/outputs/apk/debug/app-debug.apk`. Copy it to an A
 
 ## GitHub Actions APK
 
-On a successful workflow run, open **Actions → Android CI → the run → Artifacts** and download `premium-ludo-debug-apk`. Install the APK on an Android phone as above. The workflow also uploads Gradle reports and logs, including on failure.
+On a successful workflow run, open **Actions → Android CI → the run → Artifacts** and download `premium-ludo-debug-apk`. The artifact contains the debug APK and Gradle reports. Install the APK on an Android phone as above. On a failed run, the workflow still uploads available reports and test logs.
 
 ## Signed release
 
