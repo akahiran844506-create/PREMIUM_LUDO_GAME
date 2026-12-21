@@ -6,7 +6,7 @@ enum class ColorId { RED, GREEN, YELLOW, BLUE }
 enum class Difficulty { EASY, MEDIUM, HARD }
 
 data class Player(val name: String, val color: ColorId, val isComputer: Boolean = false, val difficulty: Difficulty = Difficulty.EASY)
-data class Token(val progress: Int = -1) { val isHome: Boolean get() = progress == -1; val isFinished: Boolean get() = progress == FINISH_PROGRESS }
+data class Token(val progress: Int = -1) { val isHome: Boolean get() = progress == -1; val isFinished: Boolean get() = progress == LudoEngine.FINISH_PROGRESS }
 data class GameState(
     val players: List<Player>, val tokens: List<List<Token>>, val currentPlayer: Int = 0,
     val dice: Int? = null, val consecutiveSixes: Int = 0, val winner: Int? = null,
